@@ -23,7 +23,6 @@ void GameState::reset()
 
 void GameState::setDirection(Direction newDir)
 {
-    // Prevent 180-degree reversal
     if (newDir == Direction::UP    && dir == Direction::DOWN)  return;
     if (newDir == Direction::DOWN  && dir == Direction::UP)    return;
     if (newDir == Direction::LEFT  && dir == Direction::RIGHT) return;
@@ -65,15 +64,12 @@ void GameState::update(float currentTime)
 
     if (head == food) {
         score++;
-        // Gradually speed up, capped at 0.05s
         delay = std::max(0.05f, delay - 0.002f);
         spawnFood();
     } else {
         snake.pop_back();
     }
 }
-
-// --- private ---
 
 bool GameState::isOccupied(const Point& p) const
 {
@@ -84,7 +80,6 @@ bool GameState::isOccupied(const Point& p) const
 
 void GameState::spawnFood()
 {
-    // Collect all free cells, pick one at random
     std::vector<Point> free;
     free.reserve(GRID_SIZE * GRID_SIZE - static_cast<int>(snake.size()));
 
@@ -95,6 +90,6 @@ void GameState::spawnFood()
                 free.push_back(p);
         }
 
-    if (free.empty()) return; // Snake fills the board — you win!
+    if (free.empty()) return; 
     food = free[std::rand() % free.size()];
 }
